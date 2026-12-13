@@ -161,9 +161,7 @@ def matches(truth, estimates, tolerance):
 
 def evaluate(observation, result, cell):
     truth, phi = observation["phi"], result.phi
-    amplitude = abs(result.coefficient) if isinstance(result, rmmp.Fit) else result.amplitude
-    if isinstance(result, rmmp.Fit):
-        amplitude *= np.exp(result.alpha * (observation["x"].mean() - result.reference))
+    amplitude = result.mean_amplitude if isinstance(result, rmmp.Fit) else result.amplitude
     tolerance = (.2 * observation["fwhm"] if cell["tolerance"] == "snr"
                  else min(.5 * observation["fwhm"], np.ptp(truth) / 2.5))
     selected = phi

@@ -13,10 +13,16 @@ class Fit:
     coefficient: np.ndarray
     reference: float
     order: int
+    native_mean: float
+
+    @property
+    def mean_amplitude(self):
+        """Evaluate each retained mode at the mean valid native lambda squared."""
+        return abs(self.coefficient) * np.exp(self.alpha * (self.native_mean - self.reference))
 
     @property
     def primary(self):
-        return float(self.phi[np.argmax(abs(self.coefficient))]) if len(self.phi) else np.nan
+        return float(self.phi[np.argmax(self.mean_amplitude)]) if len(self.phi) else np.nan
 
     def predict(self, x):
         basis = np.exp((np.asarray(x)[:, None] - self.reference) * (self.alpha + 2j * self.phi))
@@ -106,7 +112,8 @@ def estimate(x, signal, *, n_samples=RMMP_DEFAULTS["n_samples"], window=RMMP_DEF
         coefficient[rows, :rank] = torch.linalg.lstsq(design, y[rows].unsqueeze(-1)).solution.squeeze(-1)
 
 
-    amplitude = abs(coefficient) * torch.exp(alpha * float(native.mean() - native[0]))
+    native_mean = float(native.mean())
+    amplitude = abs(coefficient) * torch.exp(alpha * (native_mean - native[0]))
     finite = torch.isfinite(phi) & torch.isfinite(alpha) & torch.isfinite(amplitude)
 
     alias = np.pi / (2 * dt)
@@ -117,6 +124,6 @@ def estimate(x, signal, *, n_samples=RMMP_DEFAULTS["n_samples"], window=RMMP_DEF
             & (amplitude >= amplitude_threshold * largest) & (alpha.abs() <= alpha_max))
 
     fits = [Fit(phi[i, mask].cpu().numpy(), alpha[i, mask].cpu().numpy(),
-                coefficient[i, mask].cpu().numpy(), float(target[0]), int(orders[i]))
+                coefficient[i, mask].cpu().numpy(), float(target[0]), int(orders[i]), native_mean)
             for i, mask in enumerate(keep)]
     return fits[0] if single else fits

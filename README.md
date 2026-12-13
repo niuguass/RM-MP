@@ -98,6 +98,14 @@ of fits. A single spectrum returns one `Fit`.
 - `alpha` gives the real exponential rates in m⁻².
 - `coefficient` contains jointly fitted complex amplitudes at `fit.reference`,
   the smallest wavelength-squared coordinate.
+- `fit.primary` returns the depth of the retained mode with the largest
+  amplitude at `fit.native_mean`, the arithmetic mean of the valid input
+  wavelength-squared coordinates before interpolation. It returns NaN for
+  an empty fit. Remove flagged channels before calling the estimator.
+- `fit.mean_amplitude` gives the values used for ranking,
+  `abs(fit.coefficient) * exp(fit.alpha * (fit.native_mean - fit.reference))`.
+  The example plot and archived coefficient magnitudes still refer to the
+  smallest wavelength squared.
 - `order` is the dimension before candidate filtering. Use `len(fit.phi)`
   for the number of retained components.
 

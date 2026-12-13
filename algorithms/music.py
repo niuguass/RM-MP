@@ -72,7 +72,7 @@ def estimate(x, signal, *, n_samples=MUSIC_DEFAULTS["n_samples"], max_modes=MUSI
     reference = float(np.mean(x))
     if k == 0:
         empty = np.array([], dtype=float)
-        fit = Fit(empty, empty, np.array([], dtype=complex), reference, 0)
+        fit = Fit(empty, empty, np.array([], dtype=complex), reference, 0, native_mean=reference)
         return Profile(empty, empty, empty, empty, order=0, fit=fit)
     noise = vectors[:, k:]
     weights = 1 / np.maximum(values[k:], max(values[0] * eigenvalue_floor, np.finfo(float).tiny))
@@ -112,5 +112,5 @@ def estimate(x, signal, *, n_samples=MUSIC_DEFAULTS["n_samples"], max_modes=MUSI
     coefficient = np.linalg.lstsq(design, signal, rcond=None)[0]
     priority = np.argsort(-abs(coefficient), kind="stable")
     phi, coefficient = phi[priority], coefficient[priority]
-    fit = Fit(phi, np.zeros(len(phi)), coefficient, reference, k)
+    fit = Fit(phi, np.zeros(len(phi)), coefficient, reference, k, native_mean=reference)
     return Profile(phi, abs(coefficient), grid, spectrum, order=k, fit=fit)

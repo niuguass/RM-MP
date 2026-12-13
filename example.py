@@ -79,6 +79,7 @@ def main():
     model = fit.predict(x)
     print("Input depths (rad/m^2)", phi)
     print("Retained components", len(fit.phi))
+    print("Primary depth at mean native lambda squared (rad/m^2)", fit.primary)
     print("Depth (rad/m^2)   Amplitude at x_min")
     for i in np.argsort(fit.phi):
         print(f"{fit.phi[i]:15.5f}   {abs(fit.coefficient[i]):.5f}")
