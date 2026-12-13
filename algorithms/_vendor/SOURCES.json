@@ -1,0 +1,24 @@
+{
+  "CRAFT": [
+    {
+      "repository": "suchethac/craft",
+      "commit": "8f92b7726eda720ee5bffb340d14e4bc2f0305b5",
+      "url": "https://raw.githubusercontent.com/suchethac/craft/8f92b7726eda720ee5bffb340d14e4bc2f0305b5/craft.py",
+      "file": "craft.py",
+      "sha256": "4d7508ed8649342191020cf128337aa826e64b776515f45bcabd737eb71e257b"
+    },
+    {
+      "repository": "suchethac/craft",
+      "commit": "8f92b7726eda720ee5bffb340d14e4bc2f0305b5",
+      "url": "https://raw.githubusercontent.com/suchethac/craft/8f92b7726eda720ee5bffb340d14e4bc2f0305b5/LICENSE",
+      "file": "CRAFT_LICENSE",
+      "sha256": "1387cae1a8b0cc978d933ba02fa766ef5a0786fd2ae1a08763ab17a496b38e3d"
+    }
+  ],
+  "RM-Tools": {
+    "package": "RM-Tools==1.4.10",
+    "repository": "https://github.com/CIRADA-Tools/RM-Tools",
+    "commit": "4472d74359dfeedca476bb97cb1f32440280fd08",
+    "source_sha256": "fe584556c821c3c03e9c111af3473d88bb9fe8d36358ce1b3b4f6ecb0d0f20eb"
+  }
+}

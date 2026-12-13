@@ -1,0 +1,6 @@
+numpy==1.26.4
+scipy==1.15.0
+matplotlib==3.10.0
+astropy==7.1.0
+RM-Tools==1.4.10
+setuptools==78.1.0
