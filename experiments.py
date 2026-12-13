@@ -55,9 +55,9 @@ def cases():
         for factor in (1, 2, 4):
             add("R4", f"snr{snr}_refine{factor}", snr=snr, separation=1.5, grid_factor=factor,
                 methods=["RM-CLEAN", "CRAFT"], tolerance="snr")
-    for model in ("alpha", "slab"):
+    for model, baseline in (("alpha", "RM-MUSIC"), ("slab", "RM-CLEAN")):
         add("R5", model, model=model, positions=[-.25],
-            methods=["RM-MP", "RM-CLEAN"], tolerance="snr")
+            methods=["RM-MP", baseline], tolerance="snr")
     for fraction in np.arange(1, 20) / 20:
         add("B3", f"L{fraction:g}", hankel_fraction=float(fraction), methods=["RM-MP"])
     return result

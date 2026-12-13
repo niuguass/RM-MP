@@ -160,7 +160,8 @@ Allow several hours and a few GB of free disk space for a full run.
 | R2 | 8 | Single component at two positions and four SNRs | RM-MP, RM-MUSIC |
 | R3 | 4 | Sampling grid, random channel loss and a contiguous gap | RM-MP, RM-MUSIC |
 | R4 | 6 | Grid refinement at 20 and 40 dB | RM-CLEAN, CRAFT |
-| R5 | 2 | Exponential amplitude variation and a Faraday slab | RM-MP, RM-CLEAN |
+| R5_alpha | 1 | Single component with exponential amplitude decay | RM-MP, RM-MUSIC |
+| R5_slab | 1 | Faraday slab | RM-MP, RM-CLEAN |
 
 W is the nominal RMSF width, 2√3 divided by the wavelength-squared span.
 The standard setup samples 0.7–1.8 GHz in 1,000 channels. B3 uses an
@@ -180,6 +181,14 @@ R4 and the slab case. An explicit `--methods` list overrides each case's methods
 python experiments.py --list
 python experiments.py --simulate --case B1_snr20_sep0.5 --methods RM-MP RM-MUSIC RM-CLEAN CRAFT --repeats 1 --trials 1 --device cpu --output runs/example
 python experiments.py --replay runs/example --methods RM-MP --device cpu --output runs/replay
+```
+
+To run only RM-MUSIC on the decaying component, use the command below.
+RM-MUSIC estimates depth without fitting the decay rate. For older archives,
+pass `--methods RM-MP RM-MUSIC` during replay to override the saved method list.
+
+```bash
+python experiments.py --simulate --case R5_alpha --methods RM-MUSIC --batch-size 5 --device cpu --output runs/alpha-music
 ```
 
 For all RM-MP conditions including B3, run the following command. R4 only
